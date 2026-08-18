@@ -41,6 +41,8 @@ dependencies {
     // 상태 및 메트릭 확인
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
 
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.4'
+
     // Lombok: 현재 코드에서 사용할 경우 유지
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
