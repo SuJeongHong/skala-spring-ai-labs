@@ -1,0 +1,1 @@
+# skala-spring-ai-labs
