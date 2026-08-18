@@ -1,12 +1,11 @@
 package com.sk.skala.day01.service;
 
 import com.sk.skala.day01.domain.Order;
-import com.sk.skala.day01.dto.SummaryResponse;
 import com.sk.skala.day01.repository.OrderRepository;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import com.sk.skala.day01.dto.OrderDtos.SummaryResponse;
 //업무 흐름을 만드는 곳
 
 // day1/service/OrderSummaryService.java
