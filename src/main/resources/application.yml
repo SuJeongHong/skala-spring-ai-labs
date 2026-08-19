@@ -3,15 +3,10 @@ spring:
     name: day01
 
   datasource:
-    url: jdbc:h2:mem:testdb
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
-
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+    url: ${DB_URL:jdbc:postgresql://localhost:15432/springai}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:springai}
+    password: ${DB_PASSWORD:springai}
 
   jpa:
     hibernate:
@@ -34,6 +29,24 @@ spring:
       embedding:
         options:
           model: text-embedding-3-small
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1536
+        distance-type: cosine_distance
+        index-type: hnsw
+        schema-validation: false
+
+lab2:
+  enabled: true
+  rag:
+    document-version: ${LAB2_DOCUMENT_VERSION:v1}
+    chunk-size: ${LAB2_CHUNK_SIZE:400}
+    min-chunk-size-chars: ${LAB2_MIN_CHUNK_SIZE_CHARS:200}
+    top-k: ${LAB2_TOP_K:4}
+    # text-embedding-3-small의 현재 문서 점수 분포에서 0.5는 정상 질문도 과도하게 거절했다.
+    similarity-threshold: ${LAB2_SIMILARITY_THRESHOLD:0.3}
 
 springdoc:
   swagger-ui:

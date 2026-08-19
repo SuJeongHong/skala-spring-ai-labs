@@ -28,12 +28,20 @@ dependencies {
     // 입력값 검증
     implementation 'org.springframework.boot:spring-boot-starter-validation'
 
-    // DB, JPA, H2
+    // DB, JPA
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Day 1 H2
     runtimeOnly 'com.h2database:h2'
 
-    // OpenAI ChatClient
+    // OpenAI ChatClient + EmbeddingModel
     implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+
+    // Day 2 pgvector VectorStore
+    implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'
+
+    // PostgreSQL 연결
+    runtimeOnly 'org.postgresql:postgresql'
 
     // Swagger
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.6'
@@ -41,12 +49,14 @@ dependencies {
     // 상태 및 메트릭 확인
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
 
+    // MyBatis
     implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.4'
 
-    // Lombok: 현재 코드에서 사용할 경우 유지
+    // Lombok
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
+    // ConfigurationProperties 지원
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
 
     // 테스트
@@ -64,4 +74,14 @@ dependencyManagement {
 
 tasks.named('test') {
     useJUnitPlatform()
+
+    // 실험 환경변수가 바뀌면 Gradle이 테스트를 다시 실행하도록 입력으로 등록한다.
+    inputs.property('lab2ChunkSize', providers.environmentVariable('LAB2_CHUNK_SIZE').orElse('400'))
+    inputs.property('lab2TopK', providers.environmentVariable('LAB2_TOP_K').orElse('4'))
+    inputs.property('lab2SimilarityThreshold', providers.environmentVariable('LAB2_SIMILARITY_THRESHOLD').orElse('0.3'))
+
+    // 모델과 PostgreSQL을 사용하는 골든 테스트는 명시적으로 요청할 때만 실행한다.
+    if (project.hasProperty('eval')) {
+        systemProperty 'lab2.eval', 'true'
+    }
 }
