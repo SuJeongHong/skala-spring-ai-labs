@@ -22,3 +22,8 @@ spring:
 
 lab2:
   enabled: false
+
+# 단위·컨텍스트 테스트는 실제 모델과 Day 3 도구를 자동 호출하지 않는다.
+# Day 3 통합/레드팀 테스트는 해당 테스트 프로필에서 명시적으로 활성화한다.
+lab3:
+  enabled: false

@@ -25,7 +25,7 @@ spring:
       chat:
         options:
           model: gpt-4o-mini
-          temperature: 0.0
+          temperature: 0.7
       embedding:
         options:
           model: text-embedding-3-small
@@ -47,6 +47,39 @@ lab2:
     top-k: ${LAB2_TOP_K:4}
     # text-embedding-3-small의 현재 문서 점수 분포에서 0.5는 정상 질문도 과도하게 거절했다.
     similarity-threshold: ${LAB2_SIMILARITY_THRESHOLD:0.3}
+
+# Day 3 상담 에이전트 설정. 실험 수치는 환경 변수로 덮어쓸 수 있지만,
+# Advisor 순서와 권한 검증은 코드 정책으로 고정한다.
+lab3:
+  enabled: ${LAB3_ENABLED:true}
+  chat:
+    max-output-tokens: ${LAB3_MAX_OUTPUT_TOKENS:500}
+  tools:
+    max-calls-per-request: ${LAB3_MAX_TOOL_CALLS:3}
+    timeout: ${LAB3_TOOL_TIMEOUT:3s}
+  safety:
+    max-input-characters: ${LAB3_MAX_INPUT_CHARS:4000}
+    repeated-tool-call-limit: ${LAB3_REPEAT_TOOL_LIMIT:2}
+  memory:
+    # 실제 대화 키는 userId + sessionId로 생성해 사용자 간 메모리를 격리한다.
+    max-turns: ${LAB3_MEMORY_MAX_TURNS:5}
+    ttl: ${LAB3_MEMORY_TTL:30m}
+  rag:
+    # Day 2에서 인제스트한 같은 VectorStore의 정책 문서를 검색한다.
+    top-k: ${LAB3_RAG_TOP_K:4}
+    similarity-threshold: ${LAB3_RAG_THRESHOLD:0.3}
+  approval:
+    # true이면 모델은 PENDING 접수만 하고 ADMIN이 실제 결정을 내린다.
+    refund-required: ${LAB3_REFUND_APPROVAL_REQUIRED:true}
+  audit:
+    enabled: ${LAB3_AUDIT_ENABLED:true}
+    mask-sensitive-data: ${LAB3_AUDIT_MASK_SENSITIVE:true}
+  metrics:
+    enabled: ${LAB3_METRICS_ENABLED:true}
+  security:
+    # 실습용 HTTP Basic 계정. 운영에서는 사내 인증/OIDC와 Secret으로 교체한다.
+    user-password: ${LAB3_USER_PASSWORD:lab-user-password}
+    admin-password: ${LAB3_ADMIN_PASSWORD:lab-admin-password}
 
 springdoc:
   swagger-ui:
